@@ -55,7 +55,7 @@ Steps to implementing a custom scroll listener:
 
     private Panzoom _panzoom;
         
-    private async Task OnWheel(CustomWheelEvent args)
+    private async Task OnWheel(CustomWheelEventArgs args)
     {
         if (!args.ShiftKey)
         {
@@ -65,7 +65,7 @@ Steps to implementing a custom scroll listener:
     }
 }
 ```
-The `_panzoom.ZoomWithWheel(CustomWheelEvent args)` function handles zooming via mouse wheel scroll.
+The `_panzoom.ZoomWithWheel(CustomWheelEventArgs args)` function handles zooming via mouse wheel scroll.
 
 See [FocalDemo.razor] for a similar example.
 
