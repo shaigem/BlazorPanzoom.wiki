@@ -36,8 +36,8 @@ Indicates that the panzoom element is not zoom-able via mouse wheel. Default mod
 
 ### Custom Wheel Zoom
 
-The default `WheelHandler.ZoomOnScroll` is great for quickly getting an element to be zoom-able. However, what if you
-want to implement custom behavior? For example, I only want to zoom when holding the `Shift` key.
+The default `WheelMode.ZoomWithWheel` is great for quickly enabling zooming on an element. However, what if you
+want to implement custom behaviour? In the following example, zooming is only allowed when the user is holding the `Shift` key.
 
 Steps to implementing a custom scroll listener:
 1. Set `WheelMode` of a `<Panzoom>` component to `Custom`
