@@ -25,7 +25,8 @@ Indicates that the panzoom element is not zoom-able via mouse wheel. Default mod
 
 ## Example Usage
 
-```html
+### Basic Zoom on Mouse Wheel
+```razor
 <div class="my-main" style="border-style: solid;">
     <Panzoom WheelMode="WheelMode.ZoomWithWheel">
         <img @ref="@context.ElementReference" src="https://homepages.cae.wisc.edu/~ece533/images/pool.png" alt="image"/>
@@ -43,7 +44,7 @@ Steps to implementing a custom scroll listener:
 2. Create a Task function (example: `private async Task OnWheel(CustomWheelEventArgs args)`)
 3. Set `OnWheel` of a `<Panzoom>` component to the new Task function
 
-```c#
+```razor
 <div class="my-main" style="border-style: solid;">
     <Panzoom @ref="_panzoom" WheelMode="@WheelMode.Custom" OnWheel="@OnWheel">
         <img @ref="@context.ElementReference" src="https://homepages.cae.wisc.edu/~ece533/images/pool.png" alt="image"/>
