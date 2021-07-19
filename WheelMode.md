@@ -1,0 +1,71 @@
+```c#
+   public enum WheelMode
+    {
+        ZoomWithWheel,
+        Custom,
+        None
+    }
+```
+`WheelMode` is a property of a `Panzoom` control. It controls what action to take when the
+user is using the mouse wheel to scroll on a panzoom element.
+
+There are 3 `WheelMode` types.
+
+1. `WheelMode.ZoomWithWheel`
+
+Enables zooming with the mouse wheel.
+
+2. `WheelMode.Custom`
+
+Indicates that there is a custom wheel event that is handling wheel scroll.
+
+3. `WheelMode.None`
+
+Indicates that the panzoom element is not zoom-able via mouse wheel. Default mode.
+
+## Example Usage
+
+```html
+<div class="my-main" style="border-style: solid;">
+    <Panzoom WheelMode="WheelMode.ZoomWithWheel">
+        <img @ref="@context.ElementReference" src="https://homepages.cae.wisc.edu/~ece533/images/pool.png" alt="image"/>
+    </Panzoom>
+</div>
+```
+
+### Custom Wheel Zoom
+
+The default `WheelHandler.ZoomOnScroll` is great for quickly getting an element to be zoom-able. However, what if you
+want to implement custom behavior? For example, I only want to zoom when holding the `Shift` key.
+
+Steps to implementing a custom scroll listener:
+1. Set `WheelMode` of a `<Panzoom>` component to `Custom`
+2. Create a Task function (example: `private async Task OnWheel(CustomWheelEventArgs args)`)
+3. Set `OnWheel` of a `<Panzoom>` component to the new Task function
+
+```c#
+<div class="my-main" style="border-style: solid;">
+    <Panzoom @ref="_panzoom" WheelMode="@WheelMode.Custom" OnWheel="@OnWheel">
+        <img @ref="@context.ElementReference" src="https://homepages.cae.wisc.edu/~ece533/images/pool.png" alt="image"/>
+    </Panzoom>
+</div>
+
+@code {
+
+    private Panzoom _panzoom;
+        
+    private async Task OnWheel(CustomWheelEvent args)
+    {
+        if (!args.ShiftKey)
+        {
+            return;
+        }
+        await _panzoom.ZoomWithWheel(args);
+    }
+}
+```
+The `_panzoom.ZoomWithWheel(CustomWheelEvent args)` function handles zooming via mouse wheel scroll.
+
+See [FocalDemo.razor] for a similar example.
+
+[FocalDemo.razor]: https://github.com/shaigem/BlazorPanzoom/blob/master/src/BlazorPanzoom.Demo/Pages/Demos/FocalDemo.razor
