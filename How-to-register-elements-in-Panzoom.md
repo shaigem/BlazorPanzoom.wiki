@@ -21,7 +21,7 @@ Now we wrap it with the `<Panzoom>` component:
 </div>
 ```
 
-The `<img> element is now ready to be panned!
+The `<img>` element is now ready to be panned!
 
 #### What if the element has its `@ref` set already?
 
